@@ -1,0 +1,10 @@
+{
+  "log-driver": "{{ docker_daemon_config.log_driver | default('json-file') }}",
+  "log-opts": {
+    "max-size": "{{ docker_daemon_config.log_opts.max_size | default('10m') }}",
+    "max-file": "{{ docker_daemon_config.log_opts.max_file | default('3') }}"
+  },
+  "storage-driver": "{{ docker_daemon_config.storage_driver | default('overlay2') }}",
+  "live-restore": {{ docker_daemon_config.live_restore | default(true) | lower }},
+  "max-concurrent-downloads": {{ docker_daemon_config.max_concurrent_downloads | default(5) }}
+}

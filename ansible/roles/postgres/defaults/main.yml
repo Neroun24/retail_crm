@@ -1,0 +1,14 @@
+---
+postgresql_version: 15
+postgresql_service_name: postgresql
+postgresql_conf_dir: "/etc/postgresql/{{ postgresql_version }}/main"
+postgres_shared_buffers: "{{ '256MB' if (ansible_memtotal_mb | int) < 2048 else '1024MB' }}"
+postgres_work_mem: "{{ '4MB' if (ansible_memtotal_mb | int) < 2048 else '8MB' }}"
+postgres_max_connections: "{{ 100 if (ansible_memtotal_mb | int) < 2048 else 200 }}"
+postgres_effective_cache_size: "{{ '1GB' if (ansible_memtotal_mb | int) < 2048 else '2GB' }}"
+postgres_maintenance_work_mem: "{{ '64MB' if (ansible_memtotal_mb | int) < 2048 else '256MB' }}"
+postgres_listen_addresses: "0.0.0.0"
+postgres_port: 5432
+postgres_docker_bridge_cidr: "172.17.0.0/16"
+postgres_cpu_quota: "{{ 50000 if (ansible_processor_vcpus | default(1) | int) >= 2 else 25000 }}"
+postgres_memory_limit: "{{ '1g' if (ansible_memtotal_mb | int) >= 2048 else '512m' }}"

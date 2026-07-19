@@ -1,0 +1,16 @@
+---
+app_deploy_path: /srv/sre-hello-world
+app_domain: sre.local
+app_http_port: 80
+app_bind_ip: 127.0.0.1
+app_php_port: 9000
+postgres_db: sre
+postgres_user: sre
+postgres_host: 172.17.0.1
+php_memory_limit: "{{ '256M' if (ansible_memtotal_mb | int) < 2048 else '512M' }}"
+php_max_execution_time: 60
+php_post_max_size: 64M
+php_upload_max_filesize: 64M
+php_opcache_memory: 128
+php_container_cpus: "1.0"
+php_container_memory: "512m"

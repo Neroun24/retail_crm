@@ -1,0 +1,10 @@
+---
+- name: Deploy application only
+  hosts: appserver
+  become: true
+  gather_facts: true
+  vars_files:
+    - ../group_vars/all/vault.yml
+  roles:
+    - nginx
+    - app

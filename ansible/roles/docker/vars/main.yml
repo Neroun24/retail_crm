@@ -1,0 +1,15 @@
+---
+# Docker daemon configuration
+docker_daemon_config:
+  log-driver: "json-file"
+  log-opts:
+    max-size: "10m"
+    max-file: "3"
+  storage-driver: "overlay2"
+  live-restore: true
+  max-concurrent-downloads: 5
+
+# Python packages for Docker SDK
+docker_python_packages:
+  - docker
+  - requests==2.31.0

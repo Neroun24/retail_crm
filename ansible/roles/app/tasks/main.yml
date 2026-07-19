@@ -1,0 +1,36 @@
+---
+- name: Ensure application directory exists
+  ansible.builtin.file:
+    path: "{{ app_deploy_path | default('/srv/sre-hello-world') }}"
+    state: directory
+    mode: '0755'
+
+- name: Sync application sources to target host
+  ansible.posix.synchronize:
+    src: "{{ playbook_dir }}/../.."
+    dest: "{{ app_deploy_path }}/"
+    delete: true
+    rsync_opts:
+      - "--exclude=.git"
+      - "--exclude=ansible"
+      - "--exclude=.github"
+      - "--exclude=.idea"
+      - "--exclude=README.md"
+      - "--exclude=.gitignore"   #Только для тествого, в прод среде этих файлов не будет
+
+- name: Render application environment file
+  ansible.builtin.template:
+    src: app.env.j2
+    dest: "{{ app_deploy_path | default('/srv/sre-hello-world') }}/.env"
+    mode: '0600'
+
+- name: Render production compose file
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ app_deploy_path | default('/srv/sre-hello-world') }}/docker-compose.yml"
+    mode: '0644'
+
+- name: Deploy php container with docker compose
+  ansible.builtin.command:
+    cmd: docker compose -f docker-compose.yml up -d --build --remove-orphans
+    chdir: "{{ app_deploy_path | default('/srv/sre-hello-world') }}"

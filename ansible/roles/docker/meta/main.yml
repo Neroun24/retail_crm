@@ -1,0 +1,25 @@
+---
+galaxy_info:
+  author: DevOps Team
+  description: Install and configure Docker with modern best practices
+  company: Friflex
+  license: MIT
+  min_ansible_version: "2.9"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - focal
+        - jammy
+    - name: Debian
+      versions:
+        - bullseye
+        - bookworm
+    - name: EL
+      versions:
+        - all
+  galaxy_tags:
+    - docker
+    - container
+    - system
+
+dependencies: []

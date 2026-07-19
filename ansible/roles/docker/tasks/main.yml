@@ -1,0 +1,27 @@
+---
+- name: Check if Docker is already installed
+  ansible.builtin.stat:
+    path: /usr/bin/docker
+  register: docker_installed
+
+- name: Gather system facts
+  ansible.builtin.setup:
+    gather_subset:
+      - architecture
+      - distribution
+    filter: ansible_distribution*
+
+- name: Include Debian family tasks
+  ansible.builtin.include_tasks: debian.yml
+  when: ansible_os_family == 'Debian' and ansible_distribution != 'Ubuntu'
+
+- name: Include Ubuntu family tasks
+  ansible.builtin.include_tasks: ubuntu.yml
+  when: ansible_distribution == 'Ubuntu'
+
+- name: Include RedHat family tasks
+  ansible.builtin.include_tasks: redhat.yml
+  when: ansible_os_family == 'RedHat'
+
+- name: Configure Docker daemon
+  ansible.builtin.include_tasks: configure.yml

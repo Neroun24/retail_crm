@@ -1,0 +1,12 @@
+---
+- name: Full deployment of sre-hello-world
+  hosts: appserver
+  become: true
+  gather_facts: true
+  vars_files:
+    - ../group_vars/all/vault.yml
+  roles:
+    - docker
+    - postgres
+    - nginx
+    - app
